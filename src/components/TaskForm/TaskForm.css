@@ -1,0 +1,146 @@
+/* ── TaskForm Styles ──────────────────────────────────────── */
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Required indicator */
+.task-form__required {
+  color: var(--color-error);
+  margin-left: 2px;
+}
+
+/* Row layout for Status + Priority */
+.task-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+/* Field footer (error + char count) */
+.task-form__field-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-1);
+  min-height: 20px;
+}
+
+/* Priority visual selector */
+.task-form__priority-preview {
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  margin: var(--space-2) 0 var(--space-4);
+}
+
+.task-form__priority-label {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-3);
+}
+
+.task-form__priority-dots {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.task-form__priority-dot {
+  flex: 1;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  border: 2px solid transparent;
+  background: var(--color-surface-2);
+  color: var(--color-text-secondary);
+}
+
+.task-form__priority-dot--low.active,
+.task-form__priority-dot--low:hover {
+  background: var(--color-low-bg);
+  color: var(--color-low);
+  border-color: var(--color-low);
+}
+
+.task-form__priority-dot--medium.active,
+.task-form__priority-dot--medium:hover {
+  background: var(--color-medium-bg);
+  color: var(--color-medium);
+  border-color: var(--color-medium);
+}
+
+.task-form__priority-dot--high.active,
+.task-form__priority-dot--high:hover {
+  background: var(--color-high-bg);
+  color: var(--color-high);
+  border-color: var(--color-high);
+}
+
+/* Actions */
+.task-form__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+  gap: var(--space-3);
+}
+
+.task-form__actions-right {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.task-form__actions-left {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* Loading spinner inside button */
+.task-form__spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: var(--radius-full);
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 560px) {
+  .task-form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .task-form__priority-dots {
+    flex-direction: column;
+  }
+
+  .task-form__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .task-form__actions-right {
+    flex-direction: column-reverse;
+  }
+
+  .task-form__actions-left {
+    justify-content: center;
+  }
+}

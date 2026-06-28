@@ -1,0 +1,79 @@
+/* ── SearchBar Styles ─────────────────────────────────────── */
+.searchbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 220px;
+}
+
+.searchbar__icon {
+  position: absolute;
+  left: var(--space-4);
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transition: color var(--transition-fast);
+  z-index: 1;
+}
+
+.searchbar__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.searchbar__input {
+  width: 100%;
+  padding: var(--space-3) var(--space-10) var(--space-3) var(--space-10);
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family);
+  transition: all var(--transition-base);
+  outline: none;
+}
+
+.searchbar__input:focus {
+  border-color: var(--color-border-focus);
+  background: rgba(99, 102, 241, 0.04);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.searchbar__input:focus + .searchbar__icon,
+.searchbar:focus-within .searchbar__icon {
+  color: var(--color-primary-light);
+}
+
+.searchbar__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.searchbar__clear {
+  position: absolute;
+  right: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  color: var(--color-text-muted);
+  transition: all var(--transition-fast);
+}
+
+.searchbar__clear svg {
+  width: 10px;
+  height: 10px;
+}
+
+.searchbar__clear:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--color-error);
+  transform: scale(1.1);
+}

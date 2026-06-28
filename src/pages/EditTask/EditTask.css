@@ -1,0 +1,57 @@
+/* ============================================================
+   TaskFlow – EditTask Styles
+   ============================================================ */
+
+.edit-task-page {
+  display: flex;
+  flex-direction: column;
+  max-width: 680px !important; /* Constrain width */
+  margin: 0 auto;
+}
+
+.edit-task-page__back {
+  margin-bottom: var(--space-4);
+  align-self: flex-start;
+}
+
+.edit-task-page__back svg {
+  width: 14px;
+  height: 14px;
+}
+
+.edit-task-page__header {
+  margin-bottom: var(--space-6);
+}
+
+.edit-task-page__title {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  margin-bottom: var(--space-2);
+  color: #fff;
+}
+
+.edit-task-page__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.edit-task-page__form-container {
+  padding: var(--space-6) var(--space-8);
+  border-radius: var(--radius-2xl);
+  background: var(--color-bg-card);
+}
+
+.edit-task-page__loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  width: 100%;
+}
+
+@media (max-width: 560px) {
+  .edit-task-page__form-container {
+    padding: var(--space-4);
+  }
+}

@@ -1,0 +1,49 @@
+/* ============================================================
+   TaskFlow – CreateTask Styles
+   ============================================================ */
+
+.create-task-page {
+  display: flex;
+  flex-direction: column;
+  max-width: 680px !important; /* Center & constrain for form */
+  margin: 0 auto;
+}
+
+.create-task-page__back {
+  margin-bottom: var(--space-4);
+  align-self: flex-start;
+}
+
+.create-task-page__back svg {
+  width: 14px;
+  height: 14px;
+}
+
+.create-task-page__header {
+  margin-bottom: var(--space-6);
+}
+
+.create-task-page__title {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  margin-bottom: var(--space-2);
+  color: #fff;
+}
+
+.create-task-page__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.create-task-page__form-container {
+  padding: var(--space-6) var(--space-8);
+  border-radius: var(--radius-2xl);
+  background: var(--color-bg-card);
+}
+
+@media (max-width: 560px) {
+  .create-task-page__form-container {
+    padding: var(--space-4);
+  }
+}

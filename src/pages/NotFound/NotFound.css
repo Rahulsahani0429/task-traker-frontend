@@ -1,0 +1,72 @@
+/* ============================================================
+   TaskFlow – NotFound Page Styles
+   ============================================================ */
+
+.notfound-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--navbar-height) - 100px);
+}
+
+.notfound-card {
+  max-width: 480px;
+  width: 100%;
+  padding: var(--space-8) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: var(--radius-3xl);
+  background: var(--color-bg-card);
+}
+
+.notfound-card__graphic {
+  width: 200px;
+  height: 150px;
+  margin-bottom: var(--space-4);
+}
+
+.notfound-card__graphic svg {
+  width: 100%;
+  height: 100%;
+}
+
+.notfound-card__magnifier {
+  animation: floatMagnifier 4s ease-in-out infinite;
+}
+
+@keyframes floatMagnifier {
+  0%, 100% { transform: translate(115px, 65px) rotate(15deg); }
+  50%       { transform: translate(108px, 58px) rotate(8deg); }
+}
+
+.notfound-card__title {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  margin-bottom: var(--space-3);
+  color: #fff;
+}
+
+.notfound-card__message {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-6);
+  max-width: 320px;
+}
+
+.notfound-card__actions {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.notfound-card__actions .btn {
+  gap: var(--space-2);
+}
+
+.notfound-card__actions svg {
+  width: 16px;
+  height: 16px;
+}
