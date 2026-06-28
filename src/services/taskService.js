@@ -1,10 +1,24 @@
 /**
  * Axios API Service
  * Central HTTP client for all backend communication
+ *
+ * Environment:
+ *   VITE_API_URL  — must be set in .env (or Vercel env vars)
+ *                   e.g. https://task-traker-backend-1.onrender.com/api
  */
 import axios from 'axios';
 
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+// ── Resolve base URL from environment ────────────────────────
+// No localhost fallback in production — VITE_API_URL MUST be set.
+const BASE_URL = import.meta.env.VITE_API_URL;
+
+if (!BASE_URL) {
+  console.error(
+    '[taskService] VITE_API_URL is not defined.\n' +
+    'Create a .env file with:\n' +
+    '  VITE_API_URL=https://task-traker-backend-1.onrender.com/api'
+  );
+}
 
 // Create axios instance
 const api = axios.create({
@@ -36,13 +50,37 @@ api.interceptors.response.use(
     return response;
   },
   (error) => {
+    // ── Network / connectivity errors (no response received) ──
+    if (!error.response) {
+      let message = 'Network error — please check your internet connection.';
+
+      if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+        // Render free-tier spins down after inactivity; first request can take 30–60s
+        message =
+          'The server is waking up (cold start). Please wait a moment and try again.';
+      } else if (
+        error.code === 'ERR_NETWORK' ||
+        error.message?.includes('Network Error')
+      ) {
+        message =
+          'Unable to reach the server. The backend may be temporarily unavailable.';
+      }
+
+      if (import.meta.env.DEV) {
+        console.error(`✗ Network Error [${error.code}]:`, error.message);
+      }
+
+      return Promise.reject({ message, errors: {}, status: 0 });
+    }
+
+    // ── HTTP errors (server responded with 4xx / 5xx) ─────────
     const message =
       error.response?.data?.message ||
       error.message ||
       'An unexpected error occurred';
 
     if (import.meta.env.DEV) {
-      console.error(`✗ API Error: ${message}`, error.response?.data);
+      console.error(`✗ API Error ${error.response.status}: ${message}`, error.response?.data);
     }
 
     return Promise.reject({
@@ -52,6 +90,7 @@ api.interceptors.response.use(
     });
   }
 );
+
 
 // ── Task API Endpoints ───────────────────────────────────────
 

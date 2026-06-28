@@ -13,7 +13,7 @@ import './EditTask.css';
 const EditTask = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { currentTask, fetchTaskById, loading, error, clearError } = useTaskContext();
+  const { currentTask, fetchTaskById, loading, error, clearError, clearCurrentTask } = useTaskContext();
   const { toast } = useToast();
   const [fetching, setFetching] = useState(true);
 
@@ -34,8 +34,10 @@ const EditTask = () => {
 
     return () => {
       clearError();
+      clearCurrentTask(); // Reset stored task so next visit starts clean
     };
-  }, [id, fetchTaskById, navigate, toast, clearError]);
+  }, [id, fetchTaskById, navigate, toast, clearError, clearCurrentTask]);
+
 
   if (fetching || loading) {
     return (

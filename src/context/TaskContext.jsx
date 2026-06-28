@@ -12,6 +12,7 @@ const ACTIONS = {
   CLEAR_ERROR: 'CLEAR_ERROR',
   SET_TASKS: 'SET_TASKS',
   SET_CURRENT_TASK: 'SET_CURRENT_TASK',
+  CLEAR_CURRENT_TASK: 'CLEAR_CURRENT_TASK',
   ADD_TASK: 'ADD_TASK',
   UPDATE_TASK: 'UPDATE_TASK',
   DELETE_TASK: 'DELETE_TASK',
@@ -65,6 +66,9 @@ const taskReducer = (state, action) => {
 
     case ACTIONS.SET_CURRENT_TASK:
       return { ...state, currentTask: action.payload, loading: false };
+
+    case ACTIONS.CLEAR_CURRENT_TASK:
+      return { ...state, currentTask: null };
 
     case ACTIONS.ADD_TASK:
       return {
@@ -126,6 +130,7 @@ export const TaskProvider = ({ children }) => {
       });
       return res.data;
     } catch (err) {
+      // err.message is already the human-friendly string shaped by the interceptor
       dispatch({ type: ACTIONS.SET_ERROR, payload: err.message });
       throw err;
     }
@@ -204,6 +209,13 @@ export const TaskProvider = ({ children }) => {
     dispatch({ type: ACTIONS.CLEAR_ERROR });
   }, []);
 
+  /**
+   * Clear current task (e.g. when leaving the edit page)
+   */
+  const clearCurrentTask = useCallback(() => {
+    dispatch({ type: ACTIONS.CLEAR_CURRENT_TASK });
+  }, []);
+
   const value = {
     ...state,
     fetchTasks,
@@ -213,6 +225,7 @@ export const TaskProvider = ({ children }) => {
     removeTask,
     setFilters,
     clearError,
+    clearCurrentTask,
   };
 
   return <TaskContext.Provider value={value}>{children}</TaskContext.Provider>;
