@@ -26,7 +26,7 @@ const SortDropdown = ({ value, onChange }) => {
       <select
         id="sort-dropdown"
         className="sort-dropdown__select"
-        value={value}
+        value={value || 'newest'}
         onChange={(e) => onChange(e.target.value)}
         aria-label="Sort tasks"
       >

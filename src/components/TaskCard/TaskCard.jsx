@@ -15,12 +15,14 @@ import './TaskCard.css';
 
 const TaskCard = ({ task, onDelete }) => {
   const [isDeleting, setIsDeleting] = useState(false);
-  const overdue = isOverdue(task.dueDate, task.status);
+  const overdue = task ? isOverdue(task.dueDate, task.status) : false;
 
   const handleDeleteClick = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    onDelete(task);
+    if (task) {
+      onDelete(task);
+    }
   };
 
   const priorityColors = {
@@ -28,6 +30,8 @@ const TaskCard = ({ task, onDelete }) => {
     Medium: 'var(--color-medium)',
     High: 'var(--color-high)',
   };
+
+  if (!task) return null;
 
   return (
     <article
@@ -39,17 +43,17 @@ const TaskCard = ({ task, onDelete }) => {
       {/* Priority accent line */}
       <div
         className="task-card__accent"
-        style={{ background: priorityColors[task.priority] }}
+        style={{ background: priorityColors[task.priority || 'Medium'] }}
       />
 
       {/* Header */}
       <div className="task-card__header">
         <div className="task-card__badges">
-          <span className={`badge ${getStatusClass(task.status)}`}>
-            {task.status}
+          <span className={`badge ${getStatusClass(task.status || 'Pending')}`}>
+            {task.status || 'Pending'}
           </span>
-          <span className={`badge ${getPriorityClass(task.priority)}`}>
-            {task.priority}
+          <span className={`badge ${getPriorityClass(task.priority || 'Medium')}`}>
+            {task.priority || 'Medium'}
           </span>
           {overdue && (
             <span className="badge task-card__overdue-badge">Overdue</span>
@@ -88,7 +92,7 @@ const TaskCard = ({ task, onDelete }) => {
 
       {/* Title */}
       <Link to={`/tasks/edit/${task._id}`} className="task-card__title-link">
-        <h3 className="task-card__title">{task.title}</h3>
+        <h3 className="task-card__title">{task.title || 'Untitled Task'}</h3>
       </Link>
 
       {/* Description */}
@@ -106,12 +110,12 @@ const TaskCard = ({ task, onDelete }) => {
               <line x1="8" y1="2" x2="8" y2="6"/>
               <line x1="3" y1="10" x2="21" y2="10"/>
             </svg>
-            {formatDate(task.dueDate, 'short')}
+            {task.dueDate ? formatDate(task.dueDate, 'short') : 'No due date'}
           </span>
         </div>
 
-        <span className="task-card__time" title={formatDate(task.createdAt, 'time')}>
-          {getRelativeTime(task.createdAt)}
+        <span className="task-card__time" title={task.createdAt ? formatDate(task.createdAt, 'time') : ''}>
+          {task.createdAt ? getRelativeTime(task.createdAt) : ''}
         </span>
       </div>
     </article>

@@ -20,7 +20,7 @@ const Filter = ({ filters, onFilterChange }) => {
           id="filter-status"
           name="status"
           className="filter__select"
-          value={filters.status}
+          value={filters?.status || 'All'}
           onChange={handleChange}
         >
           <option value="All">All Status</option>
@@ -37,7 +37,7 @@ const Filter = ({ filters, onFilterChange }) => {
           id="filter-priority"
           name="priority"
           className="filter__select"
-          value={filters.priority}
+          value={filters?.priority || 'All'}
           onChange={handleChange}
         >
           <option value="All">All Priority</option>

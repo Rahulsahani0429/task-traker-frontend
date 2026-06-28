@@ -123,12 +123,18 @@ export const TaskProvider = ({ children }) => {
       dispatch({
         type: ACTIONS.SET_TASKS,
         payload: {
-          tasks: res.data.data,
-          total: res.data.total,
-          statistics: res.data.statistics,
+          tasks: res?.data?.data || [],
+          total: res?.data?.total || 0,
+          statistics: res?.data?.statistics || {
+            total: 0,
+            completed: 0,
+            pending: 0,
+            inProgress: 0,
+            highPriority: 0,
+          },
         },
       });
-      return res.data;
+      return res?.data;
     } catch (err) {
       // err.message is already the human-friendly string shaped by the interceptor
       dispatch({ type: ACTIONS.SET_ERROR, payload: err.message });
@@ -143,8 +149,8 @@ export const TaskProvider = ({ children }) => {
     dispatch({ type: ACTIONS.SET_LOADING, payload: true });
     try {
       const res = await taskService.fetchTaskById(id);
-      dispatch({ type: ACTIONS.SET_CURRENT_TASK, payload: res.data.data });
-      return res.data.data;
+      dispatch({ type: ACTIONS.SET_CURRENT_TASK, payload: res?.data?.data || null });
+      return res?.data?.data || null;
     } catch (err) {
       dispatch({ type: ACTIONS.SET_ERROR, payload: err.message });
       throw err;
@@ -158,8 +164,8 @@ export const TaskProvider = ({ children }) => {
     dispatch({ type: ACTIONS.SET_LOADING, payload: true });
     try {
       const res = await taskService.createTask(taskData);
-      dispatch({ type: ACTIONS.ADD_TASK, payload: res.data.data });
-      return res.data;
+      dispatch({ type: ACTIONS.ADD_TASK, payload: res?.data?.data });
+      return res?.data;
     } catch (err) {
       dispatch({ type: ACTIONS.SET_ERROR, payload: err.message });
       throw err;
@@ -173,8 +179,8 @@ export const TaskProvider = ({ children }) => {
     dispatch({ type: ACTIONS.SET_LOADING, payload: true });
     try {
       const res = await taskService.updateTask(id, taskData);
-      dispatch({ type: ACTIONS.UPDATE_TASK, payload: res.data.data });
-      return res.data;
+      dispatch({ type: ACTIONS.UPDATE_TASK, payload: res?.data?.data });
+      return res?.data;
     } catch (err) {
       dispatch({ type: ACTIONS.SET_ERROR, payload: err.message });
       throw err;

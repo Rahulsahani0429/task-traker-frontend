@@ -17,7 +17,9 @@ const TaskList = ({ tasks, loading, onDeleteTask }) => {
     );
   }
 
-  if (!tasks || tasks.length === 0) {
+  const taskCount = tasks?.length ?? 0;
+
+  if (!Array.isArray(tasks) || taskCount === 0) {
     return <EmptyState />;
   }
 

@@ -69,7 +69,7 @@ const Dashboard = () => {
     }
   };
 
-  const completionPercent = calcCompletionPercent(statistics.completed, statistics.total);
+  const completionPercent = calcCompletionPercent(statistics?.completed ?? 0, statistics?.total ?? 0);
 
   return (
     <div className="dashboard-page page-container">
@@ -111,7 +111,7 @@ const Dashboard = () => {
           </div>
           <div className="stat-card__content">
             <span className="stat-card__label">Total Tasks</span>
-            <span className="stat-card__value">{statistics.total}</span>
+            <span className="stat-card__value">{statistics?.total ?? 0}</span>
           </div>
         </div>
 
@@ -125,7 +125,7 @@ const Dashboard = () => {
           </div>
           <div className="stat-card__content">
             <span className="stat-card__label">Pending</span>
-            <span className="stat-card__value">{statistics.pending}</span>
+            <span className="stat-card__value">{statistics?.pending ?? 0}</span>
           </div>
         </div>
 
@@ -138,7 +138,7 @@ const Dashboard = () => {
           </div>
           <div className="stat-card__content">
             <span className="stat-card__label">In Progress</span>
-            <span className="stat-card__value">{statistics.inProgress}</span>
+            <span className="stat-card__value">{statistics?.inProgress ?? 0}</span>
           </div>
         </div>
 
@@ -152,7 +152,7 @@ const Dashboard = () => {
           </div>
           <div className="stat-card__content">
             <span className="stat-card__label">Completed</span>
-            <span className="stat-card__value">{statistics.completed}</span>
+            <span className="stat-card__value">{statistics?.completed ?? 0}</span>
           </div>
         </div>
 
@@ -167,7 +167,7 @@ const Dashboard = () => {
           </div>
           <div className="stat-card__content">
             <span className="stat-card__label">High Priority</span>
-            <span className="stat-card__value">{statistics.highPriority}</span>
+            <span className="stat-card__value">{statistics?.highPriority ?? 0}</span>
           </div>
         </div>
       </section>
@@ -202,7 +202,7 @@ const Dashboard = () => {
       <section className="tasks-section">
         <div className="tasks-section__header">
           <h2 className="tasks-section__title">Your Tasks</h2>
-          <span className="tasks-section__count">Showing {tasks.length} tasks</span>
+          <span className="tasks-section__count">Showing {tasks?.length ?? 0} tasks</span>
         </div>
         <TaskList
           tasks={tasks}

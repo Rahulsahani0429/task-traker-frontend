@@ -137,8 +137,10 @@ export const debounce = (fn, delay = 300) => {
  * Calculate completion percentage
  */
 export const calcCompletionPercent = (completed, total) => {
-  if (!total) return 0;
-  return Math.round((completed / total) * 100);
+  const t = Number(total) || 0;
+  const c = Number(completed) || 0;
+  if (t === 0) return 0;
+  return Math.round((c / t) * 100);
 };
 
 /**

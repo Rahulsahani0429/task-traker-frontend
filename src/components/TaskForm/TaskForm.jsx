@@ -130,8 +130,8 @@ const TaskForm = ({ taskToEdit = null, isEditMode = false }) => {
     setIsDirty(false);
   };
 
-  const titleLength = formData.title.length;
-  const descLength = formData.description.length;
+  const titleLength = formData?.title?.length ?? 0;
+  const descLength = formData?.description?.length ?? 0;
 
   const getCharCountClass = (current, max, warningAt = 0.8) => {
     if (current >= max) return 'char-count at-limit';
